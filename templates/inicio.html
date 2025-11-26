@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Mi Tienda{% endblock %}
+
+{% block content %}
+    <div class="center-align" style="margin-top: 50px;">
+        <h1 class="teal-text text-darken-2">Bienvenido a Mi Tienda</h1>
+        <h5 class="grey-text text-darken-1">Encuentra los mejores productos a precios increíbles.</h5>
+        <br>
+        
+        <a href="{% url 'catalogo' %}" class="btn-large waves-effect waves-light teal darken-1 pulse">
+            <i class="material-icons left">store</i> Ver Catálogo
+        </a>
+    </div>
+{% endblock %}

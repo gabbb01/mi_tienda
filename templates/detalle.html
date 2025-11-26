@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Detalle{% endblock %}
+
+{% block content %}
+    <div class="row" style="margin-top: 30px;">
+        <div class="col s12 m8 offset-m2">
+            
+            <div class="card hoverable">
+                <div class="card-content">
+                    <span class="card-title teal-text text-darken-2">
+                        <b>{{ producto.nombre }}</b>
+                    </span>
+                    
+                    <div class="divider"></div>
+                    <br>
+                    
+                    <p class="flow-text">{{ producto.descripcion }}</p>
+                    
+                    <br>
+                    <h4 class="right-align teal-text">
+                        Price: ${{ producto.precio }}
+                    </h4>
+                </div>
+                
+                <div class="card-action grey lighten-4">
+                    <a href="{% url 'catalogo' %}" class="btn waves-effect waves-light teal">
+                        <i class="material-icons left">arrow_back</i> Volver al Catálogo
+                    </a>
+                    <button class="btn waves-effect waves-light orange right" onclick="M.toast({html: '¡Producto añadido al carrito!'})">
+                        <i class="material-icons left">shopping_cart</i> Comprar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

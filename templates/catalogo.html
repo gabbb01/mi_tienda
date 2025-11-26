@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo de Productos{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col s12">
+            <h3 class="header teal-text">Nuestros Productos</h3>
+            
+            <div class="collection with-header z-depth-1">
+                <div class="collection-header">
+                    <h5>Listado Disponible</h5>
+                </div>
+
+                {% for producto in productos %}
+                    <a href="{% url 'detalle' producto.id %}" class="collection-item avatar">
+                        <i class="material-icons circle teal">local_offer</i>
+                        <span class="title" style="font-weight: bold;">{{ producto.nombre }}</span>
+                        <p class="grey-text">
+                            Precio: ${{ producto.precio }} <br>
+                            <small>Click para ver más detalles</small>
+                        </p>
+                        <span class="secondary-content"><i class="material-icons">send</i></span>
+                    </a>
+                {% empty %}
+                    <div class="collection-item">
+                        <p class="center-align red-text">No hay productos disponibles por el momento.</p>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <br>
+            <a href="{% url 'inicio' %}" class="btn-flat waves-effect">
+                <i class="material-icons left">arrow_back</i> Volver al Inicio
+            </a>
+        </div>
+    </div>
+{% endblock %}
